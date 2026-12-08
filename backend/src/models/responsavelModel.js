@@ -1,0 +1,27 @@
+const pool = require('../config/database');
+
+async function buscarPorEmail(email) {
+    const resultado = await pool.query(
+        'SELECT * FROM responsaveis WHERE email = $1',
+        [email]
+    );
+
+    return resultado.rows[0];
+}
+
+async function cadastrar(nome, email, telefone, senhaHash) {
+    const resultado = await pool.query(
+        `INSERT INTO responsaveis
+            (nome, email, telefone, senha_hash)
+         VALUES ($1, $2, $3, $4)
+         RETURNING id, nome, email, telefone, created_at`,
+        [nome, email, telefone, senhaHash]
+    );
+
+    return resultado.rows[0];
+}
+
+module.exports = {
+    buscarPorEmail,
+    cadastrar
+};

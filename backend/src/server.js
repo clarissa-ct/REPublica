@@ -3,12 +3,16 @@ const cors = require('cors');
 require('dotenv').config();
 
 const pool = require('./config/database');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
+
+// Rotas da API
+app.use('/api/auth', authRoutes);
 
 // Rota inicial
 app.get('/', (req, res) => {
