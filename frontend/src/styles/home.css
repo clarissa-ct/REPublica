@@ -592,3 +592,253 @@
     font-size: 11px;
   }
 }
+
+.container.hero-content {
+  margin-inline: auto;
+}
+
+.container.home-search {
+  margin-top: -32px;
+  margin-bottom: 48px;
+  scroll-margin-top: 110px;
+  z-index: 2;
+}
+
+.container.home-results {
+  padding-bottom: 72px;
+}
+
+@media (max-width: 768px) {
+  .container.home-search {
+    margin-top: -24px;
+    margin-bottom: 32px;
+  }
+
+  .container.home-results {
+    padding-bottom: 48px;
+  }
+}
+
+.home-hero {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(62, 220, 122, 0.12),
+      transparent 55%
+    ),
+    var(--color-dark);
+}
+
+.hero-title {
+  max-width: 850px;
+}
+
+/* Barra de pesquisa principal */
+
+.search-card {
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.search-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+}
+
+.search-input-wrapper > svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  outline: none;
+  font-size: 14px;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 107, 61, 0.12);
+}
+
+.search-clear-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* Botao de filtros */
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 12px 20px;
+  background: white;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.filter-toggle:hover,
+.filter-toggle.active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.filter-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  font-size: 11px;
+}
+
+.filter-chevron {
+  transition: transform var(--transition);
+}
+
+.filter-toggle.active .filter-chevron {
+  transform: rotate(180deg);
+}
+
+.search-main .search-button {
+  min-height: 54px;
+  white-space: nowrap;
+  padding: 12px 28px;
+}
+
+/* Filtros adicionais */
+
+.advanced-filters {
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+}
+
+.advanced-filters[hidden] {
+  display: none;
+}
+
+.advanced-filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.advanced-filters-header h2 {
+  font-size: 18px;
+}
+
+.filter-reset {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-reset:hover {
+  text-decoration: underline;
+}
+
+.advanced-filters .search-actions {
+  margin-top: 24px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .search-main {
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrapper {
+    flex: 0 0 100%;
+  }
+
+  .filter-toggle,
+  .search-main .search-button {
+    flex: 1;
+  }
+
+  .search-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-toggle,
+  .search-main .search-button {
+    padding: 10px 14px;
+    font-size: 13px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chevron {
+    transition: none;
+  }
+}
+
+.home-hero {
+  padding: 56px 0 72px;
+}
+
+.hero-title {
+  font-size: clamp(36px, 5vw, 58px);
+}
+
+.hero-benefits {
+  margin-top: 32px;
+}
+
+.hero-benefit {
+  min-height: 80px;
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 40px 0 56px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 7vw, 42px);
+  }
+}

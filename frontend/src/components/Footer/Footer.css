@@ -79,3 +79,29 @@
 .footer-bottom {
   border-top-color: rgba(255, 255, 255, 0.1);
 }
+
+.footer .footer-container {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.footer-bottom {
+  padding: 24px 0;
+}
+
+@media (max-width: 768px) {
+  .footer .footer-container {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+.footer-brand-logo {
+  width: 180px;
+  height: auto;
+}
+
+.footer-brand p {
+  max-width: 320px;
+  line-height: 1.7;
+}
