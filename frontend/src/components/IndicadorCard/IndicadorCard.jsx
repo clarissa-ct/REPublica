@@ -1,12 +1,13 @@
-
 export default function IndicadorCard({
   icone: Icone,
   valor,
   titulo,
-  cor = 'azul'
+  cor = 'neutro'
 }) {
   return (
-    <article className="indicador-card">
+    <article
+      className={`indicador-card indicador-card-${cor}`}
+    >
       <div
         className={`indicador-icon indicador-${cor}`}
         aria-hidden="true"

@@ -146,7 +146,7 @@ export default function MinhasRepublicas() {
               : `${republicas.length} repúblicas cadastradas`}
           </p>
 
-          <div className="admin-lista">
+          <div className="admin-lista admin-lista-republicas">
             {republicas.map(republica => (
               <RepublicaCard
                 key={republica.id}

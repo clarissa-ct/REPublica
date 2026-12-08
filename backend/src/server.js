@@ -3,6 +3,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const path = require('node:path');
 const fs = require('node:fs');
+const helmet = require('helmet');
 
 require('dotenv').config();
 
@@ -13,6 +14,7 @@ const authRoutes = require('./routes/authRoutes');
 const republicaRoutes = require('./routes/republicaRoutes');
 const vagaRoutes = require('./routes/vagaRoutes');
 const consultaVagaRoutes = require('./routes/consultaVagaRoutes');
+const enderecoRoutes = require('./routes/enderecoRoutes');
 
 // Importação dos middlewares
 const notFoundMiddleware =
@@ -22,6 +24,31 @@ const errorMiddleware =
     require('./middlewares/errorMiddleware');
 
 const app = express();
+
+// Configuração do proxy em produção
+if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
+
+// Remove a identificação do Express nos cabeçalhos
+app.disable('x-powered-by');
+
+// Configuração dos cabeçalhos de segurança
+const emProducao = process.env.NODE_ENV === 'production';
+
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            upgradeInsecureRequests: emProducao ? [] : null
+        }
+    },
+    strictTransportSecurity: emProducao
+        ? {
+            maxAge: 31536000,
+            includeSubDomains: false
+        }
+        : false
+}));
 
 // Verifica a configuração da chave JWT
 if (
@@ -75,6 +102,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/republicas', republicaRoutes);
 app.use('/api/vagas', vagaRoutes);
 app.use('/api/publico/vagas', consultaVagaRoutes);
+app.use('/api/enderecos', enderecoRoutes);
 
 // Rota inicial
 // Configuração da entrega do frontend

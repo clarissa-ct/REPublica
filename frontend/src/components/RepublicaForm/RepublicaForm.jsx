@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Save, LoaderCircle } from 'lucide-react'
+import EnderecoCep from '../EnderecoCep/EnderecoCep'
 
 import '../../styles/admin.css'
 
@@ -31,6 +32,16 @@ export default function RepublicaForm({
     setDados(anterior => ({
       ...anterior,
       [name]: value
+    }))
+
+    setErroValidacao('')
+  }
+
+  function handleEnderecoEncontrado(endereco) {
+    setDados(anterior => ({
+      ...anterior,
+      bairro: endereco.bairro || anterior.bairro,
+      endereco: endereco.logradouro || anterior.endereco
     }))
 
     setErroValidacao('')
@@ -119,6 +130,11 @@ export default function RepublicaForm({
         </div>
       )}
 
+      <EnderecoCep
+        onEnderecoEncontrado={handleEnderecoEncontrado}
+        disabled={enviando}
+      />
+
       <div className="admin-form-grid">
         <div className="admin-form-group">
           <label htmlFor="nome">
@@ -175,7 +191,13 @@ export default function RepublicaForm({
           onChange={handleChange}
           maxLength={255}
           disabled={enviando}
+          aria-describedby="republica-endereco-ajuda"
         />
+        <span id="republica-endereco-ajuda" className="admin-form-ajuda">
+          O endereço é opcional e poderá ser exibido
+          publicamente quando utilizado em anúncios de vagas.
+          Informe apenas dados que esteja autorizado a divulgar.
+        </span>
       </div>
 
       <div className="admin-form-group">

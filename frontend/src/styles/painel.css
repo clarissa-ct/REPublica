@@ -1,25 +1,129 @@
-
 /* Estrutura do painel */
 
-.painel-page {
+.container.painel-page {
   padding-top: 40px;
-  padding-bottom: 64px;
+  padding-bottom: 72px;
 }
 
+/* Secao de boas-vindas */
+
 .painel-header {
-  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  padding: 40px;
+  margin-bottom: 36px;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(62, 220, 122, 0.14),
+      transparent 65%
+    ),
+    var(--color-dark);
+  color: white;
+}
+
+.painel-header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.painel-header-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1px solid rgba(62, 220, 122, 0.25);
+  border-radius: var(--radius-full);
+  background: rgba(62, 220, 122, 0.08);
+  color: var(--color-brand);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .painel-title {
-  font-size: 32px;
-  color: var(--color-text);
-  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: white;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 
 .painel-description {
-  color: var(--color-text-secondary);
-  font-size: 16px;
-  line-height: 1.6;
+  max-width: 520px;
+  color: #D1E4D9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.painel-header-decoration {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-brand);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* Atalhos */
+
+.painel-header-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.painel-button-primary,
+.painel-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 46px;
+  transition: background var(--transition);
+}
+
+.painel-button-primary {
+  background: var(--color-brand);
+  border: 1px solid var(--color-brand);
+  color: var(--color-dark);
+}
+
+.painel-button-primary:hover {
+  background: #66E89A;
+}
+
+.painel-button-outline {
+  background: transparent;
+  color: var(--color-brand);
+  border: 1px solid rgba(62, 220, 122, 0.5);
+}
+
+.painel-button-outline:hover {
+  background: rgba(62, 220, 122, 0.1);
+}
+
+.painel-header :focus-visible {
+  outline-color: var(--color-brand);
+}
+
+/* Titulos das secoes */
+
+.painel-section-title {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 20px;
 }
 
 /* Indicadores */
@@ -28,13 +132,13 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
 .indicador-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
   padding: 24px;
   background: var(--color-surface);
@@ -43,52 +147,58 @@
   box-shadow: var(--shadow-sm);
 }
 
+.indicador-card-verde {
+  background: var(--color-primary-light);
+  border-color: #B7E8CA;
+}
+
 .indicador-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: var(--radius-md);
+  margin-bottom: 6px;
+  border-radius: 14px;
 }
 
-.indicador-azul {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.indicador-roxo {
-  background: #f5f3ff;
-  color: #7c3aed;
+.indicador-neutro {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .indicador-verde {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--color-primary);
+  color: white;
 }
 
-.indicador-laranja {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.indicador-valor {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.indicador-label {
-  font-size: 14px;
+.indicador-cinza {
+  background: #F0F2F1;
   color: var(--color-text-secondary);
 }
 
-/* Gerenciamento */
-
-.painel-section-title {
-  font-size: 24px;
-  margin-bottom: 20px;
+.indicador-valor {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
+
+.indicador-card-verde .indicador-valor {
+  color: var(--color-primary);
+}
+
+.indicador-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Gerenciamento */
 
 .painel-acoes {
   display: grid;
@@ -101,103 +211,72 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding: 24px;
+  min-width: 0;
+  padding: 28px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  min-width: 0;
   text-decoration: none;
   color: var(--color-text);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .painel-acao-card:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .painel-acao-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
   background: var(--color-primary-light);
   color: var(--color-primary);
-  border-radius: var(--radius-md);
+  border-radius: 16px;
 }
 
 .painel-acao-card h3 {
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: 600;
 }
 
 .painel-acao-card p {
   color: var(--color-text-secondary);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
+  margin-bottom: 12px;
 }
 
 .painel-acao-link {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  width: 100%;
+  padding-top: 16px;
   margin-top: auto;
+  border-top: 1px solid var(--color-border);
   color: var(--color-primary);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* Responsividade */
-
-@media (max-width: 1024px) {
-  .painel-indicadores {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .painel-acoes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.painel-acao-link svg {
+  flex-shrink: 0;
+  transition: transform var(--transition);
 }
 
-@media (max-width: 600px) {
-  .painel-page {
-    padding-top: 24px;
-    padding-bottom: 40px;
-  }
-
-  .painel-title {
-    font-size: 26px;
-  }
-
-  .painel-indicadores {
-    gap: 12px;
-  }
-
-  .indicador-card {
-    padding: 16px;
-    gap: 12px;
-  }
-
-  .indicador-valor {
-    font-size: 26px;
-  }
-
-  .painel-acoes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .painel-acao-card {
-    padding: 20px;
-  }
+.painel-acao-card:hover .painel-acao-link svg {
+  transform: translateX(4px);
 }
-
-@media (max-width: 360px) {
-  .painel-indicadores {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 
 /* Estados de carregamento e erro */
 
@@ -225,9 +304,9 @@
 
 .painel-status-erro {
   align-items: flex-start;
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #B91C1C;
 }
 
 .painel-status-conteudo {
@@ -236,6 +315,7 @@
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .painel-retry-button {
@@ -244,14 +324,13 @@
   justify-content: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 0;
-  border-radius: var(--radius-md);
+  border: none;
+  border-radius: var(--radius-full);
   background: var(--color-primary);
-  color: #fff;
+  color: white;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition);
 }
 
 .painel-retry-button:hover {
@@ -264,9 +343,96 @@
   }
 }
 
+/* Responsividade */
+
+@media (max-width: 1024px) {
+  .painel-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .painel-acoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container.painel-page {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .painel-header {
+    padding: 28px;
+    border-radius: 20px;
+  }
+
+  .painel-header-decoration {
+    display: none;
+  }
+
+  .painel-title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .painel-header {
+    padding: 24px;
+  }
+
+  .painel-description {
+    font-size: 14px;
+  }
+
+  .painel-header-acoes {
+    flex-direction: column;
+  }
+
+  .painel-indicadores {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .indicador-card {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .indicador-valor {
+    font-size: 28px;
+  }
+
+  .indicador-label {
+    font-size: 12px;
+  }
+
+  .painel-acoes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .painel-acao-card {
+    padding: 22px;
+  }
+
+  .painel-section-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .painel-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .painel-loading-icon {
     animation: none;
   }
-}
 
+  .painel-acao-card:hover,
+  .painel-acao-card:hover .painel-acao-link svg {
+    transform: none;
+  }
+}

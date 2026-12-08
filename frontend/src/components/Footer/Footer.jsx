@@ -1,6 +1,5 @@
 
 import { Link } from 'react-router-dom'
-import { House } from 'lucide-react'
 import './Footer.css'
 
 export default function Footer() {
@@ -9,8 +8,11 @@ export default function Footer() {
       <div className="container footer-container">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            <House size={26} aria-hidden="true" />
-            <span>República Conecta</span>
+            <img
+              src="/images/logo.svg"
+              alt="REPublica"
+              className="footer-brand-logo"
+            />
           </Link>
 
           <p>
@@ -24,6 +26,10 @@ export default function Footer() {
           <Link to="/">Início</Link>
           <Link to="/login">Entrar</Link>
           <Link to="/cadastro">Cadastrar</Link>
+          
+          <Link to="/privacidade">
+            Política de Privacidade
+          </Link>
         </div>
 
         <div className="footer-about">
