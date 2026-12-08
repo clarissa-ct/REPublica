@@ -9,6 +9,18 @@ async function buscarPorEmail(email) {
     return resultado.rows[0];
 }
 
+async function buscarPorId(id) {
+    const resultado = await pool.query(
+        `SELECT id, nome, email, telefone,
+                created_at, updated_at
+         FROM responsaveis
+         WHERE id = $1`,
+        [id]
+    );
+
+    return resultado.rows[0];
+}
+
 async function cadastrar(nome, email, telefone, senhaHash) {
     const resultado = await pool.query(
         `INSERT INTO responsaveis
@@ -23,5 +35,6 @@ async function cadastrar(nome, email, telefone, senhaHash) {
 
 module.exports = {
     buscarPorEmail,
+    buscarPorId,
     cadastrar
 };

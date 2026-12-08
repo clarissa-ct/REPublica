@@ -1,4 +1,5 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const responsavelModel = require('../models/responsavelModel');
 
 async function cadastrar(dados) {
@@ -108,6 +109,82 @@ async function cadastrar(dados) {
     }
 }
 
+async function login(dados) {
+    let { email, senha } = dados || {};
+
+    // Validação dos campos obrigatórios
+    if (
+        typeof email !== 'string' ||
+        typeof senha !== 'string' ||
+        !email.trim() ||
+        !senha.trim()
+    ) {
+        return {
+            status: 400,
+            mensagem: 'E-mail e senha são obrigatórios.'
+        };
+    }
+
+    email = email.trim().toLowerCase();
+
+    if (
+        email.length > 255 ||
+        Buffer.byteLength(senha, 'utf8') > 72
+    ) {
+        return {
+            status: 400,
+            mensagem: 'Dados de acesso inválidos.'
+        };
+    }
+
+    // Busca o responsável pelo e-mail
+    const responsavel =
+        await responsavelModel.buscarPorEmail(email);
+
+    if (!responsavel) {
+        return {
+            status: 401,
+            mensagem: 'E-mail ou senha inválidos.'
+        };
+    }
+
+    // Verifica a senha
+    const senhaValida = await bcrypt.compare(
+        senha,
+        responsavel.senha_hash
+    );
+
+    if (!senhaValida) {
+        return {
+            status: 401,
+            mensagem: 'E-mail ou senha inválidos.'
+        };
+    }
+
+    // Gera o token de autenticação
+    const token = jwt.sign(
+        { id: responsavel.id },
+        process.env.JWT_SECRET,
+        {
+            algorithm: 'HS256',
+            expiresIn: '1h'
+        }
+    );
+
+    return {
+        status: 200,
+        mensagem: 'Login realizado com sucesso!',
+        token,
+        responsavel: {
+            id: responsavel.id,
+            nome: responsavel.nome,
+            email: responsavel.email,
+            telefone: responsavel.telefone
+        }
+    };
+}
+
 module.exports = {
-    cadastrar
+    cadastrar,
+    login
 };
