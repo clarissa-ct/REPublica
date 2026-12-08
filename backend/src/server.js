@@ -7,6 +7,7 @@ require('dotenv').config();
 const pool = require('./config/database');
 const authRoutes = require('./routes/authRoutes');
 const republicaRoutes = require('./routes/republicaRoutes');
+const vagaRoutes = require('./routes/vagaRoutes');
 
 const app = express();
 
@@ -52,6 +53,8 @@ app.use((req, res, next) => {
 // Rotas da API
 app.use('/api/auth', authRoutes);
 app.use('/api/republicas', republicaRoutes);
+app.use('/api/vagas', vagaRoutes);
+
 // Rota inicial
 app.get('/', (req, res) => {
     res.json({
