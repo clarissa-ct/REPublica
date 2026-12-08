@@ -365,3 +365,194 @@
 }
 
 
+/* Gerenciamento administrativo de vagas */
+
+.admin-vaga-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-vaga-header .admin-card-header {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* Situação da vaga */
+
+.admin-vaga-situacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-vaga-disponivel {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.admin-vaga-ocupada {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+/* Valor e quantidade */
+
+.admin-vaga-informacoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.admin-vaga-valor {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.admin-vaga-quantidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Informações de contato */
+
+.admin-vaga-contato {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.admin-vaga-contato svg {
+  flex-shrink: 0;
+}
+
+/* Botões de disponibilidade */
+
+.admin-button-warning {
+  background: transparent;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.admin-button-warning:hover:not(:disabled) {
+  background: #fffbeb;
+}
+
+.admin-button-success {
+  background: transparent;
+  border-color: #047857;
+  color: #047857;
+}
+
+.admin-button-success:hover:not(:disabled) {
+  background: #ecfdf5;
+}
+
+/* Botões de exclusão */
+
+.admin-button-danger {
+  background: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.admin-button-danger:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.admin-button-danger-solid {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.admin-button-danger-solid:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+/* Mensagens de sucesso */
+
+.admin-mensagem-sucesso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-md);
+  color: #047857;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-mensagem-sucesso svg {
+  flex-shrink: 0;
+}
+
+/* Mensagens de erro nas operações */
+
+.admin-mensagem-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-mensagem-erro svg {
+  flex-shrink: 0;
+}
+
+/* Responsividade das vagas */
+
+@media (max-width: 600px) {
+  .admin-vaga-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-vaga-header .admin-card-header {
+    width: 100%;
+  }
+
+  .admin-vaga-informacoes {
+    gap: 12px;
+  }
+
+  .admin-vaga-valor {
+    font-size: 22px;
+  }
+
+  .admin-vaga-quantidade {
+    font-size: 13px;
+  }
+}
+
+
+

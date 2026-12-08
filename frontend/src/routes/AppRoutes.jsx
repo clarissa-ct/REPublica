@@ -13,6 +13,9 @@ import VagaDetalhes from '../pages/VagaDetalhes'
 import MinhasRepublicas from '../pages/MinhasRepublicas'
 import NovaRepublica from '../pages/NovaRepublica'
 import EditarRepublica from '../pages/EditarRepublica'
+import MinhasVagas from '../pages/MinhasVagas'
+import NovaVaga from '../pages/NovaVaga'
+import EditarVaga from '../pages/EditarVaga'
 
 export default function AppRoutes() {
   return (
@@ -25,6 +28,7 @@ export default function AppRoutes() {
         <Route path="/vagas/:id" element={<VagaDetalhes />} />
 
         {/* Rotas privadas */}
+
 
 
 
@@ -45,7 +49,20 @@ export default function AppRoutes() {
     path="/painel/republicas/:id/editar"
     element={<EditarRepublica />}
   />
+
+  <Route
+    path="/painel/vagas"
+    element={<MinhasVagas />}
+  />
 </Route>
+<Route
+  path="/painel/vagas/nova"
+  element={<NovaVaga />}
+/>
+<Route
+  path="/painel/vagas/:id/editar"
+  element={<EditarVaga />}
+/>
 
 
 
