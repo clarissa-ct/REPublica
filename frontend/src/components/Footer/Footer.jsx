@@ -26,6 +26,10 @@ export default function Footer() {
           <Link to="/">Início</Link>
           <Link to="/login">Entrar</Link>
           <Link to="/cadastro">Cadastrar</Link>
+          
+          <Link to="/privacidade">
+            Política de Privacidade
+          </Link>
         </div>
 
         <div className="footer-about">

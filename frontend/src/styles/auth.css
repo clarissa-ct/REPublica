@@ -329,3 +329,21 @@
     font-size: 22px;
   }
 }
+
+/* Aviso de privacidade */
+
+.auth-privacy-notice {
+  padding: 14px;
+  background: var(--color-primary-light);
+  border: 1px solid #B7E8CA;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.auth-privacy-notice a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}

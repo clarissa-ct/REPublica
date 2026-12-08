@@ -17,6 +17,7 @@ import MinhasVagas from '../pages/MinhasVagas'
 import NovaVaga from '../pages/NovaVaga'
 import EditarVaga from '../pages/EditarVaga'
 import MeuPerfil from '../pages/MeuPerfil'
+import Privacidade from '../pages/Privacidade'
 
 export default function AppRoutes() {
   return (
@@ -71,6 +72,11 @@ export default function AppRoutes() {
     path="/painel/perfil"
     element={<MeuPerfil />}
   />
+
+  <Route
+  path="/privacidade"
+  element={<Privacidade />}
+/>
 </Route>
 
 
