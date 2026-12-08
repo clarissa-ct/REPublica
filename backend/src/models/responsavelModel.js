@@ -33,8 +33,24 @@ async function cadastrar(nome, email, telefone, senhaHash) {
     return resultado.rows[0];
 }
 
+async function atualizar(id, nome, email, telefone) {
+    const resultado = await pool.query(
+        `UPDATE responsaveis
+         SET nome = $1,
+             email = $2,
+             telefone = $3
+         WHERE id = $4
+         RETURNING id, nome, email, telefone,
+                   created_at, updated_at`,
+        [nome, email, telefone, id]
+    );
+
+    return resultado.rows[0];
+}
+
 module.exports = {
     buscarPorEmail,
     buscarPorId,
-    cadastrar
+    cadastrar,
+    atualizar
 };

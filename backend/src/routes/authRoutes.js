@@ -1,5 +1,6 @@
 const express = require('express');
 const authController = require('../controllers/authController');
+const perfilController = require('../controllers/perfilController');
 const autenticar = require('../middlewares/authMiddleware');
 
 const router = express.Router();
@@ -14,6 +15,12 @@ router.get(
     '/me',
     autenticar,
     authController.verificarAutenticacao
+);
+
+router.put(
+    '/me',
+    autenticar,
+    perfilController.atualizar
 );
 
 module.exports = router;
