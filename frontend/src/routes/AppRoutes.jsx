@@ -10,6 +10,9 @@ import Cadastro from '../pages/Cadastro'
 import Painel from '../pages/Painel'
 import NotFound from '../pages/NotFound'
 import VagaDetalhes from '../pages/VagaDetalhes'
+import MinhasRepublicas from '../pages/MinhasRepublicas'
+import NovaRepublica from '../pages/NovaRepublica'
+import EditarRepublica from '../pages/EditarRepublica'
 
 export default function AppRoutes() {
   return (
@@ -22,9 +25,30 @@ export default function AppRoutes() {
         <Route path="/vagas/:id" element={<VagaDetalhes />} />
 
         {/* Rotas privadas */}
-        <Route element={<PrivateRoute />}>
-          <Route path="/painel" element={<Painel />} />
-        </Route>
+
+
+
+<Route element={<PrivateRoute />}>
+  <Route path="/painel" element={<Painel />} />
+
+  <Route
+    path="/painel/republicas"
+    element={<MinhasRepublicas />}
+  />
+
+  <Route
+    path="/painel/republicas/nova"
+    element={<NovaRepublica />}
+  />
+
+  <Route
+    path="/painel/republicas/:id/editar"
+    element={<EditarRepublica />}
+  />
+</Route>
+
+
+
 
         {/* Página não encontrada */}
         <Route path="*" element={<NotFound />} />

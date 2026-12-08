@@ -1,0 +1,367 @@
+
+/* Estrutura das páginas administrativas */
+
+.admin-page {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.admin-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-voltar:hover {
+  text-decoration: underline;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.admin-title {
+  font-size: 30px;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.admin-description {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Botões administrativos */
+
+.admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.admin-button-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.admin-button-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.admin-button-outline {
+  background: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.admin-button-outline:hover {
+  background: var(--color-primary-light);
+}
+
+.admin-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Listagens administrativas */
+
+.admin-contador {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.admin-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.admin-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+
+.admin-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.admin-card-title {
+  font-size: 18px;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.admin-card-localizacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.admin-card-localizacao svg {
+  flex-shrink: 0;
+}
+
+.admin-card-descricao {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+/* Características */
+
+.admin-caracteristicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-caracteristica {
+  padding: 6px 10px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.admin-card-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Estados da listagem */
+
+.admin-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.admin-estado h2 {
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.admin-estado-erro {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.admin-loading-icon {
+  color: var(--color-primary);
+  animation: admin-spin 1s linear infinite;
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-loading-icon {
+    animation: none;
+  }
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .admin-page {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .admin-title {
+    font-size: 26px;
+  }
+
+  .admin-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+
+  .admin-card-acoes {
+    flex-direction: column;
+  }
+
+  .admin-card-acoes .admin-button {
+    width: 100%;
+  }
+}
+
+
+/* Formulários administrativos */
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.admin-form-group input,
+.admin-form-group textarea,
+.admin-form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus,
+.admin-form-group select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.admin-form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.admin-form-ajuda {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.admin-form-obrigatorio {
+  color: var(--color-danger);
+}
+
+.admin-form-erro {
+  padding: 14px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-form-group input:disabled,
+.admin-form-group textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .admin-form {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-form-acoes {
+    flex-direction: column;
+  }
+
+  .admin-form-acoes .admin-button {
+    width: 100%;
+  }
+}
+
+
