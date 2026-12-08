@@ -1,7 +1,7 @@
 const vagaService = require('../services/vagaService');
 
 // Cadastrar vaga
-async function cadastrar(req, res) {
+async function cadastrar(req, res, next) {
     try {
         const resultado = await vagaService.cadastrar(
             req.responsavel.id,
@@ -13,19 +13,12 @@ async function cadastrar(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao cadastrar vaga:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao cadastrar vaga.'
-        });
+        next(error);
     }
 }
 
 // Listar as próprias vagas
-async function listar(req, res) {
+async function listar(req, res, next) {
     try {
         const resultado = await vagaService.listar(
             req.responsavel.id
@@ -36,19 +29,12 @@ async function listar(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao listar vagas:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao listar vagas.'
-        });
+        next(error);
     }
 }
 
 // Consultar vaga
-async function buscarPorId(req, res) {
+async function buscarPorId(req, res, next) {
     try {
         const resultado = await vagaService.buscarPorId(
             req.params.id,
@@ -60,19 +46,12 @@ async function buscarPorId(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao consultar vaga:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao consultar vaga.'
-        });
+        next(error);
     }
 }
 
 // Atualizar vaga
-async function atualizar(req, res) {
+async function atualizar(req, res, next) {
     try {
         const resultado = await vagaService.atualizar(
             req.params.id,
@@ -85,19 +64,12 @@ async function atualizar(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao atualizar vaga:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao atualizar vaga.'
-        });
+        next(error);
     }
 }
 
 // Alterar disponibilidade
-async function alterarSituacao(req, res) {
+async function alterarSituacao(req, res, next) {
     try {
         const resultado =
             await vagaService.alterarSituacao(
@@ -111,19 +83,12 @@ async function alterarSituacao(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao alterar disponibilidade:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao alterar disponibilidade.'
-        });
+        next(error);
     }
 }
 
 // Excluir vaga
-async function excluir(req, res) {
+async function excluir(req, res, next) {
     try {
         const resultado = await vagaService.excluir(
             req.params.id,
@@ -135,14 +100,7 @@ async function excluir(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao excluir vaga:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao excluir vaga.'
-        });
+        next(error);
     }
 }
 

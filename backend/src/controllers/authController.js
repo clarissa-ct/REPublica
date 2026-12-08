@@ -10,7 +10,7 @@ const cookieOptions = {
 };
 
 // Cadastro
-async function cadastrar(req, res) {
+async function cadastrar(req, res, next) {
     try {
         const resultado = await authService.cadastrar(req.body);
 
@@ -19,19 +19,12 @@ async function cadastrar(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao cadastrar responsável:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao cadastrar responsável.'
-        });
+        next(error);
     }
 }
 
 // Login
-async function login(req, res) {
+async function login(req, res, next) {
     try {
         const resultado = await authService.login(req.body);
 
@@ -47,14 +40,7 @@ async function login(req, res) {
         return res.status(status).json(resposta);
 
     } catch (error) {
-        console.error(
-            'Erro ao realizar login:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao realizar login.'
-        });
+        next(error);
     }
 }
 
@@ -69,7 +55,7 @@ function logout(req, res) {
 }
 
 // Consulta do responsável autenticado
-async function verificarAutenticacao(req, res) {
+async function verificarAutenticacao(req, res, next) {
     try {
         const responsavel =
             await responsavelModel.buscarPorId(
@@ -88,14 +74,7 @@ async function verificarAutenticacao(req, res) {
         });
 
     } catch (error) {
-        console.error(
-            'Erro ao verificar autenticação:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro ao verificar autenticação.'
-        });
+        next(error);
     }
 }
 

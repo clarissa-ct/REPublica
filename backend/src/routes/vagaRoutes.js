@@ -1,6 +1,7 @@
 const express = require('express');
 const vagaController = require('../controllers/vagaController');
 const autenticar = require('../middlewares/authMiddleware');
+const validarJson = require('../middlewares/validarJsonMiddleware');
 
 const router = express.Router();
 
@@ -8,7 +9,11 @@ const router = express.Router();
 router.use(autenticar);
 
 // Cadastrar vaga
-router.post('/', vagaController.cadastrar);
+router.post(
+    '/',
+    validarJson,
+    vagaController.cadastrar
+);
 
 // Listar as próprias vagas
 router.get('/', vagaController.listar);
@@ -17,11 +22,16 @@ router.get('/', vagaController.listar);
 router.get('/:id', vagaController.buscarPorId);
 
 // Atualizar vaga
-router.put('/:id', vagaController.atualizar);
+router.put(
+    '/:id',
+    validarJson,
+    vagaController.atualizar
+);
 
 // Alterar disponibilidade
 router.patch(
     '/:id/situacao',
+    validarJson,
     vagaController.alterarSituacao
 );
 

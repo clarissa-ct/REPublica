@@ -1,6 +1,7 @@
 const express = require('express');
 const republicaController = require('../controllers/republicaController');
 const autenticar = require('../middlewares/authMiddleware');
+const validarJson = require('../middlewares/validarJsonMiddleware');
 
 const router = express.Router();
 
@@ -8,15 +9,23 @@ const router = express.Router();
 router.use(autenticar);
 
 // Cadastro
-router.post('/', republicaController.cadastrar);
+router.post(
+    '/',
+    validarJson,
+    republicaController.cadastrar
+);
 
-// Listagem das próprias repúblicas
+// Listagem
 router.get('/', republicaController.listar);
 
 // Consulta por ID
 router.get('/:id', republicaController.buscarPorId);
 
 // Atualização
-router.put('/:id', republicaController.atualizar);
+router.put(
+    '/:id',
+    validarJson,
+    republicaController.atualizar
+);
 
 module.exports = router;

@@ -1,8 +1,9 @@
 const perfilService = require('../services/perfilService');
 
-async function atualizar(req, res) {
+async function atualizar(req, res, next) {
 
     try {
+
         const id = req.responsavel.id;
 
         const resultado = await perfilService.atualizar(
@@ -16,14 +17,7 @@ async function atualizar(req, res) {
 
     } catch (error) {
 
-        console.error(
-            'Erro ao atualizar perfil:',
-            error.code || error.name
-        );
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao atualizar perfil.'
-        });
+        next(error);
     }
 }
 

@@ -63,12 +63,15 @@ function validarDados(dados) {
 
     if (
         !Array.isArray(caracteristicas) ||
+        caracteristicas.length > 20 ||
         caracteristicas.some(item =>
-            typeof item !== 'string' || !item.trim()
+            typeof item !== 'string' ||
+            !item.trim() ||
+            item.length > 100
         )
     ) {
         return {
-            erro: 'As características devem ser uma lista de textos válidos.'
+            erro: 'Informe até 20 características, com no máximo 100 caracteres cada.'
         };
     }
 
