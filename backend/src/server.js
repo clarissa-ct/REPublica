@@ -3,6 +3,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const path = require('node:path');
 const fs = require('node:fs');
+const helmet = require('helmet');
 
 require('dotenv').config();
 
@@ -30,6 +31,23 @@ if (process.env.NODE_ENV === 'production') {
 
 // Remove a identificação do Express nos cabeçalhos
 app.disable('x-powered-by');
+
+// Configuração dos cabeçalhos de segurança
+const emProducao = process.env.NODE_ENV === 'production';
+
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            upgradeInsecureRequests: emProducao ? [] : null
+        }
+    },
+    strictTransportSecurity: emProducao
+        ? {
+            maxAge: 31536000,
+            includeSubDomains: false
+        }
+        : false
+}));
 
 // Verifica a configuração da chave JWT
 if (
