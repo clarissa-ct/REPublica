@@ -1,0 +1,103 @@
+
+/* Página de gerenciamento do perfil */
+
+.perfil-page {
+  max-width: 800px;
+}
+
+.perfil-identificacao {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.perfil-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.perfil-identificacao-dados {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil-nome {
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.perfil-funcao {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Informações pessoais */
+
+.perfil-secao-titulo {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.perfil-secao-descricao {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Informações sobre a conta */
+
+.perfil-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-primary-light);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.perfil-aviso svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .perfil-identificacao {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .perfil-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .perfil-nome {
+    font-size: 20px;
+  }
+
+  .perfil-secao-titulo {
+    font-size: 16px;
+  }
+}
