@@ -554,5 +554,339 @@
   }
 }
 
+/* ======================================
+   Identidade visual REPublica
+   Paginas administrativas
+====================================== */
 
+.container.admin-page {
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
 
+/* Navegacao */
+
+.admin-voltar {
+  gap: 10px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+}
+
+.admin-voltar:hover {
+  background: #D8F1E1;
+  text-decoration: none;
+}
+
+/* Cabecalho das paginas */
+
+.admin-header {
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-header > div {
+  min-width: 0;
+}
+
+.admin-title {
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.admin-description {
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Botoes */
+
+.admin-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-button-primary {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-dark);
+}
+
+.admin-button-primary:hover:not(:disabled) {
+  background: #66E89A;
+  border-color: #66E89A;
+}
+
+.admin-button-outline:hover {
+  background: var(--color-primary-light);
+}
+
+.admin-button svg {
+  flex-shrink: 0;
+}
+
+/* Listagem de republicas e vagas */
+
+.admin-contador {
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-lista {
+  gap: 20px;
+}
+
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 24px;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.admin-card:hover {
+  border-color: #B7DCC5;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-card-header {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-card-header > div {
+  min-width: 0;
+}
+
+.admin-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.admin-card-title {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.admin-card-localizacao {
+  font-size: 13px;
+}
+
+.admin-card-descricao {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.admin-caracteristica {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+}
+
+.admin-card-acoes {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Informacoes das vagas */
+
+.admin-vaga-valor {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.admin-vaga-informacoes {
+  padding: 16px 20px;
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.admin-vaga-situacao {
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+}
+
+.admin-vaga-contato {
+  margin-bottom: 20px;
+}
+
+/* Estados de carregamento e listagem vazia */
+
+.admin-estado {
+  min-height: 260px;
+  justify-content: center;
+  padding: 48px 24px;
+  border-radius: 24px;
+}
+
+.admin-estado > svg {
+  color: var(--color-primary);
+}
+
+.admin-estado-erro > svg {
+  color: var(--color-danger);
+}
+
+/* Formularios administrativos */
+
+.admin-form {
+  gap: 26px;
+  padding: 36px;
+  border-radius: 24px;
+}
+
+.admin-form-group {
+  gap: 8px;
+}
+
+.admin-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-form-group input,
+.admin-form-group textarea,
+.admin-form-group select {
+  padding: 13px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FAFCFB;
+}
+
+.admin-form-group input,
+.admin-form-group select {
+  min-height: 48px;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus,
+.admin-form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 107, 61, 0.1);
+  background: white;
+}
+
+.admin-form-group input::placeholder,
+.admin-form-group textarea::placeholder {
+  color: #75847D;
+}
+
+.admin-form-group textarea {
+  min-height: 110px;
+  line-height: 1.7;
+}
+
+.admin-form-ajuda {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admin-form-acoes {
+  padding-top: 26px;
+}
+
+/* Mensagens */
+
+.admin-mensagem-sucesso,
+.admin-mensagem-erro,
+.admin-form-erro {
+  border-radius: var(--radius-md);
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .container.admin-page {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .admin-header {
+    padding: 24px;
+  }
+
+  .admin-form {
+    padding: 24px;
+  }
+
+  .admin-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-header {
+    padding: 20px;
+  }
+
+  .admin-header .admin-button {
+    width: 100%;
+  }
+
+  .admin-card,
+  .admin-form {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .admin-card-acoes {
+    flex-direction: column;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .admin-vaga-valor {
+    font-size: 24px;
+  }
+
+  .admin-vaga-informacoes {
+    padding: 14px;
+  }
+}
+
+/* Grid de republicas */
+
+.admin-lista-republicas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-lista-republicas .admin-card {
+  height: 100%;
+}
+
+.admin-lista-republicas .admin-caracteristicas {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .admin-lista-republicas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

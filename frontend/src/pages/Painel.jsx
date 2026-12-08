@@ -9,7 +9,9 @@ import {
   UserRound,
   LoaderCircle,
   CircleAlert,
-  RefreshCw
+  RefreshCw,
+  LayoutDashboard,
+  Plus
 } from 'lucide-react'
 
 import { useAuth } from '../hooks/useAuth'
@@ -19,6 +21,7 @@ import { vagaService } from '../services/vagaService'
 
 import IndicadorCard from '../components/IndicadorCard/IndicadorCard'
 import PainelAcaoCard from '../components/PainelAcaoCard/PainelAcaoCard'
+import { Link } from 'react-router-dom'
 
 import '../styles/painel.css'
 
@@ -94,17 +97,54 @@ export default function Painel() {
   return (
     <div className="container painel-page">
       <header className="painel-header">
-        <h1 className="painel-title">
-          Painel do responsável
-        </h1>
+        <div className="painel-header-content">
+          <div className="painel-header-label">
+            <LayoutDashboard
+              size={16}
+              aria-hidden="true"
+            />
+            Área do responsável
+          </div>
 
-        <p className="painel-description">
-          Bem-vindo, {usuario?.nome || 'responsável'}!
-          Gerencie suas repúblicas e vagas em um
-          único lugar.
-        </p>
+          <h1 className="painel-title">
+            Olá, {usuario?.nome?.trim().split(/\s+/)[0] || 'responsável'}!
+          </h1>
+
+          <p className="painel-description">
+            Gerencie suas repúblicas e oportunidades
+            de moradia em um único lugar.
+          </p>
+
+          <div className="painel-header-acoes">
+
+            <Link
+              to="/painel/republicas/nova"
+              className="painel-button-primary"
+            >
+              <Plus size={20} aria-hidden="true" />
+              Nova república
+            </Link>
+
+            <Link
+              to="/painel/vagas/nova"
+              className="painel-button-outline"
+            >
+              <Plus size={20} aria-hidden="true" />
+              Nova vaga
+            </Link>
+
+          </div>
+
+        </div>
+
+        <div
+          className="painel-header-decoration"
+          aria-hidden="true"
+        >
+          <House size={150} strokeWidth={0.8} />
+        </div>
+
       </header>
-
 
 {carregando && (
   <div className="painel-status" role="status">
@@ -143,7 +183,7 @@ export default function Painel() {
   </div>
 )}
 
-
+    <h2 className="painel-section-title">Visão geral</h2>
       <section
         className="painel-indicadores"
         aria-label="Indicadores do painel"
@@ -153,14 +193,14 @@ export default function Painel() {
           icone={House}
           valor={indicadores?.totalRepublicas ?? '—'}
           titulo="Minhas repúblicas"
-          cor="azul"
+          cor="neutro"
         />
 
         <IndicadorCard
           icone={ClipboardList}
           valor={indicadores?.totalAnuncios ?? '—'}
           titulo="Anúncios cadastrados"
-          cor="roxo"
+          cor="neutro"
         />
 
         <IndicadorCard
@@ -174,8 +214,9 @@ export default function Painel() {
           icone={CheckCircle}
           valor={indicadores?.anunciosOcupados ?? '—'}
           titulo="Anúncios ocupados"
-          cor="laranja"
+          cor="cinza"
         />
+
       </section>
 
       <section aria-labelledby="gerenciamento-titulo">

@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { House, Menu, X, LogOut, UserRound } from 'lucide-react'
+import { Menu, X, LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import './Header.css'
 
@@ -40,8 +40,11 @@ export default function Header() {
           className="header-logo"
           onClick={fecharMenu}
         >
-          <House size={28} aria-hidden="true" />
-          <span>República Conecta</span>
+         <img
+            src="/images/logo.svg"
+            alt="REPublica"
+            className="brand-logo"
+          />
         </Link>
 
         <button

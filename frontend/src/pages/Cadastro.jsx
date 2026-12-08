@@ -7,7 +7,7 @@ import { useAuth } from '../hooks/useAuth'
 import Input from '../components/Form/Input'
 import PasswordInput from '../components/Form/PasswordInput'
 import FormMessage from '../components/Form/FormMessage'
-
+import AuthBrand from '../components/AuthBrand/AuthBrand'
 import {
   validarNome,
   validarEmail,
@@ -100,6 +100,8 @@ export default function Cadastro() {
 
   return (
     <main className="auth-page">
+      <div className="auth-layout auth-layout-register">
+        <AuthBrand />
       <section className="auth-card">
         <div className="auth-icon">
           <UserRoundPlus size={28} aria-hidden="true" />
@@ -194,6 +196,7 @@ export default function Cadastro() {
           <Link to="/login">Entrar</Link>
         </p>
       </section>
+      </div>
     </main>
   )
 }

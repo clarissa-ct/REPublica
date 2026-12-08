@@ -1,64 +1,105 @@
+/* Estrutura da pagina */
 
-.detalhes-page {
-  padding-top: 32px;
-  padding-bottom: 64px;
+.container.detalhes-page {
+  padding-top: 36px;
+  padding-bottom: 72px;
 }
 
 .detalhes-voltar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-primary);
-  font-weight: 600;
+  padding: 8px 16px;
   margin-bottom: 24px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 13px;
 }
 
 .detalhes-voltar:hover {
-  text-decoration: underline;
+  background: #D8F1E1;
 }
+
+/* Capa da republica */
 
 .detalhes-cover {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-  border-radius: var(--radius-lg);
-  margin-bottom: 24px;
+  min-height: 260px;
+  margin-bottom: 28px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(62, 220, 122, 0.15),
+      transparent 65%
+    ),
+    var(--color-dark);
+  color: var(--color-brand);
+  border-radius: 24px;
+  overflow: hidden;
 }
+
+/* Cabecalho */
 
 .detalhes-header {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   overflow-wrap: anywhere;
 }
 
 .detalhes-header h1 {
-  font-size: 32px;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .detalhes-localizacao {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.detalhes-localizacao svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.detalhes-atualizacao {
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
-.detalhes-resumo {
+/* Distribuicao das colunas */
+
+.detalhes-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 24px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 28px;
 }
+
+.detalhes-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Cards de informacoes */
 
 .detalhes-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 28px;
   box-shadow: var(--shadow-sm);
   overflow-wrap: anywhere;
 }
@@ -67,8 +108,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
   margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .detalhes-card h2 svg {
@@ -78,61 +122,178 @@
 
 .detalhes-card p {
   color: var(--color-text-secondary);
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.8;
   white-space: pre-wrap;
+}
+
+/* Listagem de caracteristicas */
+
+.detalhes-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.detalhes-lista li {
+  padding: 8px 14px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+/* Resumo da vaga */
+
+.detalhes-resumo {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detalhes-resumo-card {
+  padding: 28px;
+}
+
+.detalhes-resumo-label {
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .detalhes-valor {
   display: block;
-  color: var(--color-primary);
-  font-size: 28px;
   margin-top: 8px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
 }
 
 .detalhes-quantidade {
   display: block;
+  margin-top: 6px;
   color: var(--color-success);
+  font-family: var(--font-heading);
   font-size: 24px;
-  margin-top: 8px;
+  font-weight: 600;
 }
 
-.detalhes-conteudo {
+.detalhes-divisor {
+  height: 1px;
+  margin: 22px 0;
+  background: var(--color-border);
+}
+
+/* Contato */
+
+.detalhes-contato h2 {
+  margin-bottom: 10px;
+}
+
+.detalhes-contato-descricao {
+  margin-bottom: 16px;
+}
+
+.detalhes-contato-valor {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--color-text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.detalhes-contato-button {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--color-brand);
+  color: var(--color-dark);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: background var(--transition);
 }
 
-.detalhes-lista {
-  padding-left: 20px;
+.detalhes-contato-button:hover {
+  background: #66E89A;
+}
+
+.detalhes-aviso {
+  padding: 0 10px;
   color: var(--color-text-secondary);
-  line-height: 1.8;
-  list-style: disc;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
 }
 
-.detalhes-contato {
-  background: var(--color-primary-light);
+/* Responsividade */
+
+@media (max-width: 1024px) {
+  .detalhes-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+
+  .detalhes-resumo-card {
+    padding: 22px;
+  }
 }
 
-@media (max-width: 600px) {
-  .detalhes-page {
+@media (max-width: 768px) {
+  .container.detalhes-page {
     padding-top: 24px;
-    padding-bottom: 40px;
+    padding-bottom: 48px;
   }
 
-  .detalhes-header h1 {
-    font-size: 25px;
+  .detalhes-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .detalhes-resumo {
+    position: static;
+    grid-row: 1;
+  }
+
+  .detalhes-cover {
+    min-height: 200px;
+    border-radius: 20px;
+  }
+
+  .detalhes-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
   .detalhes-cover {
     min-height: 160px;
   }
 
-  .detalhes-resumo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  .detalhes-header h1 {
+    font-size: 26px;
   }
 
   .detalhes-card {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .detalhes-card h2 {
+    font-size: 17px;
+  }
+
+  .detalhes-valor {
+    font-size: 30px;
   }
 }
