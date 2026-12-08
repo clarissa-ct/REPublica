@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const path = require('node:path');
+const fs = require('node:fs');
 
 require('dotenv').config();
 
@@ -75,11 +77,18 @@ app.use('/api/vagas', vagaRoutes);
 app.use('/api/publico/vagas', consultaVagaRoutes);
 
 // Rota inicial
-app.get('/', (req, res) => {
-    res.json({
-        mensagem: 'API República Conecta funcionando!'
+// Configuração da entrega do frontend
+const SERVIR_FRONTEND =
+    process.env.SERVIR_FRONTEND === 'true';
+
+// Rota inicial no modo exclusivo da API
+if (!SERVIR_FRONTEND) {
+    app.get('/', (req, res) => {
+        res.json({
+            mensagem: 'API República Conecta funcionando!'
+        });
     });
-});
+}
 
 // Verificação da conexão com o banco
 app.get('/health/database', async (req, res) => {
@@ -103,6 +112,47 @@ app.get('/health/database', async (req, res) => {
         });
     }
 });
+
+// Disponibilização do frontend compilado
+if (SERVIR_FRONTEND) {
+
+    const frontendDist = path.resolve(
+        __dirname,
+        '../../frontend/dist'
+    );
+
+    const indexFrontend = path.join(
+        frontendDist,
+        'index.html'
+    );
+
+    if (!fs.existsSync(indexFrontend)) {
+        throw new Error(
+            'Frontend não compilado. Execute npm run build na pasta frontend.'
+        );
+    }
+
+    // Preserva o tratamento de rotas inexistentes da API
+    app.use('/api', notFoundMiddleware);
+    app.use('/health', notFoundMiddleware);
+
+    // Disponibiliza os arquivos estáticos do React
+    app.use(express.static(frontendDist));
+
+    // Permite a navegação pelo React Router
+    app.get('/{*caminho}', (req, res, next) => {
+
+        if (
+            !req.accepts('html') ||
+            /^\/assets(?:\/|$)/i.test(req.path) ||
+            path.extname(req.path)
+        ) {
+            return next();
+        }
+
+        return res.sendFile(indexFrontend);
+    });
+}
 
 // Tratamento de rotas inexistentes
 app.use(notFoundMiddleware);
