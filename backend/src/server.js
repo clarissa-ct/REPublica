@@ -23,6 +23,14 @@ const errorMiddleware =
 
 const app = express();
 
+// Configuração do proxy em produção
+if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
+
+// Remove a identificação do Express nos cabeçalhos
+app.disable('x-powered-by');
+
 // Verifica a configuração da chave JWT
 if (
     !process.env.JWT_SECRET ||
