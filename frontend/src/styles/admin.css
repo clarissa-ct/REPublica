@@ -890,3 +890,49 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Consulta de endereco por CEP */
+
+.cep-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.cep-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+}
+
+.cep-input-wrapper .admin-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cep-erro {
+  color: #B91C1C;
+  font-size: 13px;
+  padding: 12px 16px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius-md);
+}
+
+.cep-sucesso {
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  padding: 12px 16px;
+  background: var(--color-primary-light);
+  border: 1px solid #B7E8CA;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 600px) {
+  .cep-input-wrapper {
+    flex-direction: column;
+  }
+
+  .cep-input-wrapper .admin-button {
+    width: 100%;
+  }
+}

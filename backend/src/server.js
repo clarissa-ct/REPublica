@@ -14,6 +14,7 @@ const authRoutes = require('./routes/authRoutes');
 const republicaRoutes = require('./routes/republicaRoutes');
 const vagaRoutes = require('./routes/vagaRoutes');
 const consultaVagaRoutes = require('./routes/consultaVagaRoutes');
+const enderecoRoutes = require('./routes/enderecoRoutes');
 
 // Importação dos middlewares
 const notFoundMiddleware =
@@ -101,6 +102,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/republicas', republicaRoutes);
 app.use('/api/vagas', vagaRoutes);
 app.use('/api/publico/vagas', consultaVagaRoutes);
+app.use('/api/enderecos', enderecoRoutes);
 
 // Rota inicial
 // Configuração da entrega do frontend
