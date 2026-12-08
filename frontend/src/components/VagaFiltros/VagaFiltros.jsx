@@ -90,7 +90,7 @@ export default function VagaFiltros({ onBuscar }) {
   }
 
   return (
-    <section className="container home-search">
+    <section id="buscar-vagas" className="container home-search">
       <div className="search-card">
         <h2 className="search-title">
           <SlidersHorizontal size={24} aria-hidden="true" />

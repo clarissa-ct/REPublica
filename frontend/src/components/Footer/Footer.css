@@ -1,7 +1,7 @@
 
 .footer {
-  background: #1e293b;
-  color: #cbd5e1;
+  background: var(--color-dark);
+  color: #D1E4D9;
 }
 
 .footer-container {
@@ -62,4 +62,20 @@
     padding-top: 32px;
     padding-bottom: 32px;
   }
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+}
+
+.footer-logo svg {
+  color: var(--color-brand);
+}
+
+.footer-links a:hover {
+  color: var(--color-brand);
+}
+
+.footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.1);
 }

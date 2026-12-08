@@ -1,6 +1,12 @@
 
 import { useEffect, useState } from 'react'
-import { House } from 'lucide-react'
+import {
+  House,
+  Users,
+  GraduationCap,
+  MapPin,
+  ArrowDown
+} from 'lucide-react'
 
 import VagaFiltros from '../components/VagaFiltros/VagaFiltros'
 import VagaResultados from '../components/VagaResultados/VagaResultados'
@@ -68,21 +74,47 @@ export default function Home() {
   return (
     <main>
       <section className="home-hero">
-        <div className="hero-content">
-          <div className="hero-icon">
-            <House size={36} aria-hidden="true" />
+        <div className="container hero-content">
+
+          <div className="hero-label">
+            <MapPin size={16} aria-hidden="true" />
+            Moradia estudantil em João Monlevade
           </div>
 
           <h1 className="hero-title">
-            Encontre sua próxima república
+            Encontre sua vaga em{' '}
+            <span>repúblicas universitárias.</span>
           </h1>
 
           <p className="hero-description">
-            O República Conecta aproxima estudantes e
-            responsáveis por repúblicas, facilitando a
-            busca por oportunidades de moradia estudantil
-            de forma simples e rápida.
+            Mais praticidade, conexões e um novo lar
+            para a sua jornada acadêmica.
           </p>
+
+          <a href="#buscar-vagas" className="hero-cta">
+            Encontrar minha vaga
+            <ArrowDown size={18} aria-hidden="true" />
+          </a>
+
+          <div className="hero-benefits">
+
+            <div className="hero-benefit">
+              <House size={30} aria-hidden="true" />
+              <span>Vagas em repúblicas</span>
+            </div>
+
+            <div className="hero-benefit">
+              <Users size={30} aria-hidden="true" />
+              <span>Conexão entre estudantes</span>
+            </div>
+
+            <div className="hero-benefit">
+              <GraduationCap size={30} aria-hidden="true" />
+              <span>Universidade é melhor juntos</span>
+            </div>
+
+          </div>
+
         </div>
       </section>
 

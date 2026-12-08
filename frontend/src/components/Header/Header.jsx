@@ -40,8 +40,15 @@ export default function Header() {
           className="header-logo"
           onClick={fecharMenu}
         >
-          <House size={28} aria-hidden="true" />
-          <span>República Conecta</span>
+          <House
+            className="brand-icon"
+            size={32}
+            aria-hidden="true"
+          />
+
+          <span className="brand-name">
+            <span className="brand-re">RE</span>Publica
+          </span>
         </Link>
 
         <button
