@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export default function Cadastro() {
   return (
-    <main>
+    <main className="container page-content">
       <h1>Cadastro</h1>
       <p>Crie sua conta de responsável.</p>
 

@@ -5,7 +5,7 @@ export default function Painel() {
   const { usuario } = useAuth()
 
   return (
-    <main>
+    <main className="container page-content">
       <h1>Painel do responsável</h1>
       <p>Bem-vindo(a), {usuario?.nome}!</p>
     </main>
