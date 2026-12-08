@@ -178,29 +178,15 @@ function DetalhesConteudo({ id }) {
               {vaga.bairro}
               {vaga.endereco && ` — ${vaga.endereco}`}
             </p>
+            {vaga.updated_at && (
+              <p className="detalhes-atualizacao">
+                Atualizado em{' '}
+                {new Date(vaga.updated_at).toLocaleDateString('pt-BR')}
+              </p>
+            )}
           </header>
 
-          <div className="detalhes-resumo">
-            <div className="detalhes-card">
-              <p>Valor da vaga</p>
-
-              <strong className="detalhes-valor">
-                {formatarValor(vaga.valor)}
-              </strong>
-            </div>
-
-            <div className="detalhes-card">
-              <p>Disponibilidade</p>
-
-              <strong className="detalhes-quantidade">
-                {vaga.quantidade}{' '}
-                {Number(vaga.quantidade) === 1
-                  ? 'vaga'
-                  : 'vagas'}
-              </strong>
-            </div>
-          </div>
-
+        <div className="detalhes-layout">
           <div className="detalhes-conteudo">
             <SecaoDetalhes
               titulo="Sobre a vaga"
@@ -237,19 +223,78 @@ function DetalhesConteudo({ id }) {
               icone={<ClipboardList size={22} aria-hidden="true" />}
               conteudo={vaga.republica_regras}
             />
-
-            <section className="detalhes-card detalhes-contato">
-              <h2>
-                <Phone size={22} aria-hidden="true" />
-                Informações de contato
-              </h2>
-
-              <p>
-                {vaga.contato ||
-                  'Contato não informado.'}
-              </p>
-            </section>
           </div>
+            <aside className="detalhes-resumo">
+
+              <div className="detalhes-card detalhes-resumo-card">
+
+                <p className="detalhes-resumo-label">
+                  Valor da vaga
+                </p>
+
+                <strong className="detalhes-valor">
+                  {formatarValor(vaga.valor)}
+                </strong>
+
+                <div className="detalhes-divisor" />
+
+                <p className="detalhes-resumo-label">
+                  Disponibilidade
+                </p>
+
+                <strong className="detalhes-quantidade">
+                  {vaga.quantidade}{' '}
+                  {Number(vaga.quantidade) === 1
+                    ? 'vaga'
+                    : 'vagas'}
+                </strong>
+                  
+                <div className="detalhes-divisor" />
+                  
+                <div className="detalhes-contato">
+                  
+                  <h2>
+                    <Phone size={20} aria-hidden="true" />
+                    Contato
+                  </h2>
+                  
+                  <p className="detalhes-contato-descricao">
+                    Entre em contato com o responsável
+                    para saber mais sobre a vaga.
+                  </p>
+                  
+                  <strong className="detalhes-contato-valor">
+                    {vaga.contato || 'Contato não informado.'}
+                  </strong>
+                  
+                  {vaga.contato && (
+                    <a
+                      className="detalhes-contato-button"
+                      href={
+                        vaga.contato.includes('@')
+                          ? `mailto:${vaga.contato}`
+                          : `tel:${vaga.contato.replace(/[^\d+]/g, '')}`
+                      }
+                    >
+                      <Phone size={18} aria-hidden="true" />
+                      Entrar em contato
+                    </a>
+                  )}
+
+                </div>
+                
+              </div>
+                
+              <p className="detalhes-aviso">
+                O REPublica facilita a divulgação de vagas.
+                As negociações são realizadas diretamente
+                entre os interessados.
+              </p>
+                
+            </aside>
+                
+          </div>
+
         </>
       )}
     </main>
