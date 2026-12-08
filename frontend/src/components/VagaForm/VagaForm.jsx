@@ -316,7 +316,12 @@ export default function VagaForm({
             onChange={handleChange}
             maxLength={255}
             disabled={enviando}
+            aria-describedby="vaga-endereco-ajuda"
           />
+          <span id="vaga-endereco-ajuda" className="admin-form-ajuda">
+            O endereço informado será exibido publicamente
+            nos detalhes da vaga quando ela estiver disponível.
+          </span>
         </div>
       </div>
 
@@ -404,7 +409,7 @@ export default function VagaForm({
           className="admin-form-ajuda"
         >
           Esse contato será exibido publicamente
-          na página de detalhes da vaga.
+          na página de detalhes da vaga. Informe apenas um telefone ou e-mail que esteja autorizado a divulgar.
         </span>
       </div>
 

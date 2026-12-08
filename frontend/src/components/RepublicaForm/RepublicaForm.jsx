@@ -191,7 +191,13 @@ export default function RepublicaForm({
           onChange={handleChange}
           maxLength={255}
           disabled={enviando}
+          aria-describedby="republica-endereco-ajuda"
         />
+        <span id="republica-endereco-ajuda" className="admin-form-ajuda">
+          O endereço é opcional e poderá ser exibido
+          publicamente quando utilizado em anúncios de vagas.
+          Informe apenas dados que esteja autorizado a divulgar.
+        </span>
       </div>
 
       <div className="admin-form-group">

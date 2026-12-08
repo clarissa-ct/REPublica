@@ -181,7 +181,21 @@ export default function Cadastro() {
             autoComplete="new-password"
             required
           />
-
+          <p className="auth-privacy-notice">
+            Seus dados pessoais serão utilizados para
+            permitir o cadastro, a autenticação e o
+            gerenciamento das suas repúblicas e vagas.
+            
+            Saiba mais em nossa{' '}
+            
+            <Link
+              to="/privacidade"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de Privacidade
+            </Link>.
+          </p>
           <button
             type="submit"
             className="auth-submit"
