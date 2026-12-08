@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Save, LoaderCircle } from 'lucide-react'
+import EnderecoCep from '../EnderecoCep/EnderecoCep'
 
 import '../../styles/admin.css'
 
@@ -52,6 +53,16 @@ export default function VagaForm({
       republica_id: id,
       bairro: republica?.bairro || '',
       endereco: republica?.endereco || ''
+    }))
+
+    setErroValidacao('')
+  }
+
+  function handleEnderecoEncontrado(endereco) {
+    setDados(anterior => ({
+      ...anterior,
+      bairro: endereco.bairro || anterior.bairro,
+      endereco: endereco.logradouro || anterior.endereco
     }))
 
     setErroValidacao('')
@@ -266,6 +277,12 @@ export default function VagaForm({
           />
         </div>
       </div>
+
+      <EnderecoCep
+        key={dados.republica_id}
+        onEnderecoEncontrado={handleEnderecoEncontrado}
+        disabled={enviando}
+      />
 
       <div className="admin-form-grid">
         <div className="admin-form-group">
