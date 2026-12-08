@@ -269,12 +269,7 @@
 }
 
 /* Cadastro */
-
-.auth-layout-register .auth-card {
-  padding-top: 36px;
-  padding-bottom: 36px;
-}
-
+  
 .auth-layout-register .auth-form {
   gap: 14px;
 }
